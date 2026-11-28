@@ -1,2 +1,3 @@
-# ai-companionV1
-Ai friendly chat bot
+pip install -r requirements.txt
+ollama pull qwen3.5:4b
+python chat.py
