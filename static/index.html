@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img id="avatar" src="avatar.svg" alt="">
+      <div>
+        <h1 id="name">AI Companion</h1>
+        <p id="status"></p>
+      </div>
+    </header>
+    <div id="messages" aria-live="polite"></div>
+    <form id="form">
+      <input id="input" placeholder="Say something..." autocomplete="off" required>
+      <button id="send">Send</button>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
