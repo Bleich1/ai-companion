@@ -1,1 +1,82 @@
-fastapi
+# AI Companion
+
+A local AI friend with a chat web page, streaming replies and an editable profile (name, status, picture, personality). It runs on your own PC with [Ollama](https://ollama.com), so it's free and private.
+
+## Requirements
+
+- Python 3.9 or newer
+- [Ollama](https://ollama.com/download)
+- About 4 GB of free VRAM or 8 GB of RAM for the default model
+
+## Setup (Windows)
+
+1. Open the project folder in File Explorer, click the address bar, type `cmd` and press Enter.
+2. Install the Python packages:
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+3. Download the model (a few GB, only needed once):
+   ```bash
+   ollama pull qwen3.5:4b
+   ```
+   On a slower PC, use `qwen3.5:2b` and change `MODEL` in `app.py`.
+
+## Run it
+
+1. Open the Ollama app and check that its icon is in the system tray.
+2. Start the server:
+   ```bash
+   python -m uvicorn app:app --reload
+   ```
+3. Open http://127.0.0.1:8000 in your browser. Press `Ctrl+C` in the terminal to stop.
+
+## Open it on your phone
+
+1. Connect the phone and PC to the same Wi-Fi.
+2. Start the server with:
+   ```bash
+   python -m uvicorn app:app --reload --host 0.0.0.0
+   ```
+3. Run `ipconfig` and copy the **IPv4 Address** of your Wi-Fi adapter.
+4. On the phone, open `http://YOUR-IP:8000` (for example `http://192.168.1.20:8000`).
+5. If Windows Firewall asks, allow Python on **private networks** only.
+
+Anyone on the same Wi-Fi can open the page, so use it at home.
+
+## Edit the character
+
+Open `profile.json` and change:
+
+| Field | What it does |
+| --- | --- |
+| `name` | The name shown in the header and used in the prompt |
+| `status` | The line under the name |
+| `avatar` | A file in the `static` folder, for example `avatar.jpg` |
+| `personality` | How the character talks and behaves |
+
+Keep each value on **one line** with no extra double quotes inside (use single quotes). Save and refresh the page. No restart is needed.
+
+Check the file for mistakes:
+
+```bash
+python -c "import json; json.load(open('profile.json', encoding='utf-8')); print('profile OK')"
+```
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| "Connection refused" or "Is Ollama running?" | Open the Ollama app and try again |
+| Server error 500 | `profile.json` is broken, so run the check above |
+| `No module named uvicorn` or `fastapi` | Run the pip install command again |
+| Phone can't load the page | Same Wi-Fi, `http://` and `:8000`, and the server started with `--host 0.0.0.0` |
+| Picture doesn't show | The file name in `profile.json` must match the file in `static` exactly |
+
+## Project layout
+
+```
+app.py            FastAPI backend that streams replies from Ollama
+profile.json      Character profile
+static/           Web page (index.html, style.css, script.js, avatar)
+requirements.txt  Python packages
+```
